@@ -1,0 +1,72 @@
+print("=== Pemesanan Tiket Bioskop ===")
+nama= input("masukkan nama anda: " )
+nim= input ("masukkan nim anda: ")
+("\n")
+
+Kesalahan= 3
+pengulangan= 0
+berhasil_masuk = False #anda blum login
+
+# 4 NIM terakhir anda sebagai PIN 
+pin_buat = input("Buat PIN Admin (4 digit): ")
+("\n")
+
+while  pengulangan < Kesalahan:
+    pin_input = input("Masukkan PIN anda: ")
+    if pin_input == pin_buat:
+        print("Login berhasil!\n")
+        berhasil_masuk = True
+        break
+    else:
+         pengulangan+=1
+         sisa_pengulangan= Kesalahan-pengulangan
+         if sisa_pengulangan > 0:
+              print("pin anda salah, sisa tinggal", sisa_pengulangan, "kali")
+
+         else:
+              print("PIN anda salah dan kesempatan habis!")
+
+#Jika login berhasil, masuk transaksi 
+if berhasil_masuk:
+    ulang = "ya"
+    while ulang == "ya":
+        # Daftar film
+        print("\n=== DAFTAR FILM ===")
+        print("1. Laskar Pelangi  - Rp 50000")
+        print("2. Dilan 1990    - Rp 40000")
+        print("3. Spiderman - Rp 60000")
+        print("4. Toy Story - Rp 35000")
+
+        # Pilih film
+        film = ""
+        harga = 0
+        while True:
+            pilihan = input("Pilih film (1-4): ")
+            if pilihan == "1":
+                film = "Laskar Pelangi"
+                harga = 50000
+                break
+            elif pilihan == "2":
+                film = "Dilan 1990"
+                harga = 40000
+                break
+            elif pilihan == "3":
+                film = "Spiderman"
+                harga = 60000
+                break
+            elif pilihan == "4":
+                film = "Toy Story"
+                harga = 35000
+                break
+            else:
+                print("Pilihan tidak tersedia, silakan pilih ulang.")
+
+     # Jumlah tiket
+        jumlah = int(input("Masukkan jumlah tiket: "))
+        total = harga * jumlah
+        print("Film        :", film)
+        print("Jumlah Tiket:", jumlah)
+        print("Harga Satuan: Rp", harga)
+        print("Total Bayar : Rp", total)
+     #Tanya ulang di sini 
+        ulang = input("\nApakah ingin melakukan transaksi lagi? (ya/tidak): ")
